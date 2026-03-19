@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>至巧智能科技 - 赋能科教新未来</title>
+    <style>
+        /* --- 1. 变量与基础复位 --- */
+        :root {
+            --main-blue: #293d5c;
+            --light-blue: #59b2e5;
+            --bg-gray: #f4f7f9;
+            --text-dark: #333;
+            --text-light: #666;
+        }
+
+        * { box-sizing: border-box; }
+        body { font-family: "PingFang SC", "Helvetica Neue", sans-serif; margin: 0; color: var(--text-dark); background: #fff; }
+        ul { list-style: none; padding: 0; margin: 0; }
+
+        /* --- 2. 导航栏 --- */
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 8%; background: #050505;color: #ffffff; position: sticky; top: 0; z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .logo { font-size: 24px; font-weight: bold; color: var(--main-blue); display: flex; align-items: center; }
+        .logo span { font-size: 14px; margin-left: 10px; color: #999; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links li { font-size: 15px; cursor: pointer; transition: 0.3s; }
+        .nav-links li:hover { color: var(--light-blue); }
+        .nav-tools { display: flex; gap: 15px; font-size: 18px; cursor: pointer; }
+
+        /* --- 3. Hero 主图区 --- */
+        .hero {
+            height: 550px;
+            background: #eee url('https://via.placeholder.com/1920x600?text=Hero+Background+Image') center/cover no-repeat;
+            display: flex; align-items: center; padding: 0 8%;
+            position: relative;
+        }
+        .hero-overlay {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 40px; border-radius: 4px; max-width: 500px;
+        }
+        .hero h2 { color: var(--light-blue); font-size: 32px; margin: 0; }
+        .hero h1 { font-size: 48px; margin: 10px 0; }
+        .btn-dark {
+            background: #000; color: #fff; border: none; padding: 12px 30px;
+            font-size: 16px; cursor: pointer; transition: 0.3s;
+        }
+        .btn-dark:hover { background: #333; }
+
+        /* --- 4. 产品展示区 --- */
+        .section { padding: 80px 8%; text-align: center; }
+        .section-title { font-size: 28px; margin-bottom: 15px; }
+        .section-desc { color: var(--text-light); max-width: 800px; margin: 0 auto 40px; }
+
+        /* Tab 切换按钮 */
+        .tab-container { display: flex; justify-content: center; gap: 0; margin-bottom: 50px; }
+        .tab-btn {
+            padding: 12px 25px; border: 1px solid #ddd; background: #f9f9f9;
+            cursor: pointer; font-size: 15px; transition: 0.3s;
+        }
+        .tab-btn.active {
+            background: #fff; border-color: var(--light-blue); color: var(--light-blue);
+            z-index: 2;
+        }
+
+        /* 产品网格 */
+        .product-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px;
+            min-height: 300px;
+        }
+        .product-item {
+            padding: 20px; transition: 0.3s; border-radius: 8px;
+        }
+        .product-item:hover { transform: translateY(-10px); }
+        .product-item img { width: 100%; height: auto; margin-bottom: 15px; }
+        .product-item p { font-size: 14px; font-weight: 500; }
+
+        /* --- 5. 页脚 --- */
+        .footer {
+            background: #111; color: #999; padding: 60px 8%;
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 40px;
+        }
+        .footer h4 { color: #fff; margin-bottom: 20px; font-size: 16px; }
+        .footer ul li { margin-bottom: 10px; font-size: 14px; cursor: pointer; }
+        .footer ul li:hover { color: #fff; }
+
+        /* 响应式 */
+        @media (max-width: 1024px) {
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">至巧智能科技 <span>ZH IQIAO</span></div>
+        <ul class="nav-links">
+            <li>首页</li>
+            <li>产品和解决方案</li>
+            <li>关于至巧</li>
+        </ul>
+        <div class="nav-tools">🛒 🔍 EN</div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-overlay">
+            <h2>As2</h2>
+            <h1>小巧身躯 行业性能</h1>
+            <p>全方位感知，强劲动力，赋能复杂环境巡检与科研探索。</p>
+            <button class="btn-dark">点击了解更多</button>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">至巧机器人—以科技之力，赋能科教新未来</h2>
+        <p class="section-desc">深耕科教领域，打破技术壁垒，助力科教落地。</p>
+
+        <div class="tab-container" id="tabContainer">
+            <div class="tab-btn" data-type="humanoid">通用人形机器人</div>
+            <div class="tab-btn active" data-type="dog">四足机械狗</div>
+            <div class="tab-btn" data-type="arm">轻型机械臂</div>
+            <div class="tab-btn" data-type="solution">机器人系统集成方案</div>
+            <div class="tab-btn" data-type="part">配件</div>
+        </div>
+
+        <div class="product-grid" id="productDisplay">
+            </div>
+    </section>
+
+    <footer class="footer">
+        <div>
+            <h3 style="color:#fff">至巧智能科技</h3>
+            <p>让开发机器人从未如此简单</p>
+        </div>
+        <div>
+            <h4>产品和解决方案</h4>
+            <ul><li>通用人形机器人</li><li>四足机械狗</li><li>集成方案</li><li>配件</li></ul>
+        </div>
+        <div>
+            <h4>院校服务</h4>
+            <ul><li>科研攻关</li><li>产教共建</li><li>学术会议</li></ul>
+        </div>
+        <div>
+            <h4>技术支持</h4>
+            <ul><li>售后资料</li><li>视频资料</li><li>ROS培训</li></ul>
+        </div>
+        <div>
+            <h4>关于至巧</h4>
+            <ul><li>关于我们</li><li>加入我们</li><li>联系我们</li></ul>
+        </div>
+    </footer>
+
+    <script>
+        // 1. 数据配置表：以后要改产品，只改这里
+        const productData = {
+            'humanoid': [
+                { name: "悟空人形机器人 H2", img: "https://via.placeholder.com/250x200?text=H2+Robot" },
+                { name: "轻量型人形 R1", img: "https://via.placeholder.com/250x200?text=R1+Robot" }
+            ],
+            'dog': [
+                { name: "超强负载全地形灵敏仿生机器狗As2", img: "https://via.placeholder.com/250x200?text=As2+Dog" },
+                { name: "工业级四足机器人 B2", img: "https://via.placeholder.com/250x200?text=B2+Dog" },
+                { name: "轮足机器人 Go2-W", img: "https://via.placeholder.com/250x200?text=Go2-W" },
+                { name: "灵敏仿生机器狗 Go2", img: "https://via.placeholder.com/250x200?text=Go2+Dog" }
+            ],
+            'arm': [
+                { name: "机载机械臂 Z1", img: "https://via.placeholder.com/250x200?text=Z1+Arm" }
+            ],
+            'solution': [
+                { name: "智能机器人创新实训实验室", img: "https://via.placeholder.com/250x200?text=Lab+Solution" }
+            ],
+            'part': [
+                { name: "自研五指灵巧手", img: "https://via.placeholder.com/250x200?text=Hand+Dex" }
+            ]
+        };
+
+        const display = document.getElementById('productDisplay');
+        const tabs = document.querySelectorAll('.tab-btn');
+
+        // 2. 渲染函数
+        function render(type) {
+            display.innerHTML = ''; // 清空
+            const items = productData[type] || [];
+            
+            items.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'product-item';
+                div.innerHTML = `
+                    <img src="${item.img}" alt="${item.name}">
+                    <p>${item.name}</p>
+                `;
+                display.appendChild(div);
+            });
+        }
+
+        // 3. 绑定点击事件
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // 切换按钮高亮
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // 执行渲染
+                render(tab.dataset.type);
+            });
+        });
+
+        // 4. 首次进入页面加载默认项
+        render('dog');
+    </script>
+</body>
+</html>
